@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Webystem — Sounil Le Blanc, artisan web</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── Reset & base ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:#080808;color:#d8d8d8;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+
+/* ── Layout ── */
+.container{max-width:980px;margin:0 auto;padding:0 24px}
+.container--narrow{max-width:680px;margin:0 auto;padding:0 24px}
+
+/* ── Typography ── */
+.mono{font-family:'DM Mono',monospace}
+.label{font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#555}
+.section-title{text-align:center;font-size:1.5rem;font-weight:700;letter-spacing:-.02em;margin-bottom:2rem;color:#fff}
+
+/* ── Sections ── */
+section{padding:4rem 1rem}
+.alt-bg{background:#0d0d0d}
+
+/* ── Header ── */
+header{
+  text-align:center;
+  padding:5rem 1rem 4rem;
+  border-bottom:1px solid #1a1a1a;
+  position:relative;
+  overflow:hidden;
+}
+header::before{
+  content:'';
+  position:absolute;
+  top:-120px;left:50%;
+  transform:translateX(-50%);
+  width:600px;height:400px;
+  background:radial-gradient(ellipse at center,rgba(240,160,48,.07) 0%,transparent 70%);
+  pointer-events:none;
+}
+.author-name{
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:clamp(2.2rem,6vw,3.8rem);
+  font-weight:700;
+  font-style:italic;
+  letter-spacing:-.01em;
+  color:#fff;
+  margin-bottom:.15rem;
+  line-height:1.1;
+}
+.author-sub{
+  font-family:'DM Mono',monospace;
+  font-size:.72rem;
+  color:#f0a030;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  margin-bottom:1.5rem;
+  font-weight:400;
+}
+.site-name{
+  font-size:clamp(2rem,5vw,3rem);
+  font-weight:700;
+  letter-spacing:-.03em;
+  color:#fff;
+  margin-bottom:.4rem;
+}
+.site-name span{color:#f0a030}
+.tagline{
+  font-size:.95rem;
+  color:#555;
+  margin:0 auto 2.5rem;
+  max-width:420px;
+  line-height:1.5;
+}
+.cta{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:#f0a030;color:#080808;
+  padding:.75rem 2rem;border-radius:8px;
+  font-weight:700;font-size:.9rem;
+  transition:opacity .2s,transform .15s;
+  letter-spacing:.01em;
+}
+.cta:hover{opacity:.9;transform:translateY(-1px)}
+.cta-ghost{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:transparent;color:#d8d8d8;
+  border:1px solid #2a2a2a;
+  padding:.75rem 2rem;border-radius:8px;
+  font-weight:600;font-size:.9rem;
+  transition:border-color .2s,color .2s;
+  margin-left:.75rem;
+}
+.cta-ghost:hover{border-color:#555;color:#fff}
+
+/* ── À propos ── */
+.about-wrap{
+  display:flex;align-items:center;gap:3rem;
+  max-width:700px;margin:0 auto;
+}
+.about-photo{
+  width:100px;height:100px;border-radius:50%;
+  object-fit:cover;flex-shrink:0;
+  border:2px solid #1e1e1e;
+}
+.about-name{font-size:1.15rem;font-weight:700;color:#fff;margin-bottom:.2rem}
+.about-role{color:#f0a030;font-size:.82rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.6rem}
+.about-text{color:#888;font-size:.9rem;line-height:1.6}
+.pill{
+  display:inline-flex;align-items:center;gap:.35rem;
+  background:#141414;border:1px solid #222;
+  border-radius:100px;padding:.25rem .75rem;
+  font-size:.78rem;color:#aaa;margin:.3rem .2rem 0 0;
+}
+
+/* ── Services cards ── */
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:1.25rem;
+}
+.scard{
+  background:#0f0f0f;
+  border:1px solid #1a1a1a;
+  border-radius:14px;
+  padding:1.75rem 1.5rem;
+  transition:border-color .25s,transform .2s;
+  position:relative;
+  overflow:hidden;
+}
+.scard::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  opacity:0;transition:opacity .25s;
+}
+.scard:hover{border-color:#2a2a2a;transform:translateY(-2px)}
+.scard:hover::before{opacity:1}
+.scard--orange::before{background:linear-gradient(90deg,#f0a030,#e06020)}
+.scard--blue::before{background:linear-gradient(90deg,#4fc3f7,#2196f3)}
+.scard--grey::before{background:linear-gradient(90deg,#555,#333)}
+.scard-icon{
+  width:28px;height:28px;margin-bottom:1rem;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.scard-icon svg{width:24px;height:24px;display:block}
+.scard-title{font-size:1rem;font-weight:700;color:#fff;margin-bottom:.5rem}
+.scard-desc{color:#666;font-size:.875rem;line-height:1.55;margin-bottom:1rem}
+.scard-price{font-family:'DM Mono',monospace;font-size:.875rem;font-weight:500}
+.scard--orange .scard-price{color:#f0a030}
+.scard--blue .scard-price{color:#4fc3f7}
+.scard--grey .scard-price{color:#888}
+.scard--grey .scard-icon svg{stroke:#aaa}
+
+/* ── Méthode ── */
+.methode-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1rem;
+}
+.mcard{
+  background:#0f0f0f;border:1px solid #181818;
+  border-radius:12px;padding:1.5rem;
+}
+.mcard-head{
+  display:flex;align-items:center;gap:.75rem;
+  margin-bottom:.6rem;
+}
+.mcard-icon{
+  width:28px;height:28px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.mcard-icon svg{width:22px;height:22px;display:block}
+.mcard-title{font-size:.9rem;font-weight:600;color:#fff}
+.mcard-text{color:#666;font-size:.85rem;line-height:1.55}
+
+/* ── Portfolio ── */
+.folio{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.folio-card{
+  display:block;background:#0f0f0f;
+  border:1px solid #1a1a1a;border-radius:12px;
+  overflow:hidden;transition:border-color .2s,transform .2s;
+}
+.folio-card:hover{border-color:#333;transform:translateY(-2px)}
+.folio-card img{width:100%;height:140px;object-fit:cover;display:block;opacity:.85;transition:opacity .2s}
+.folio-card:hover img{opacity:1}
+.folio-card .info{padding:.875rem}
+.folio-card .info h3{font-size:.9rem;font-weight:600;color:#fff;margin-bottom:.15rem}
+.folio-card .type{color:#f0a030;font-size:.73rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase}
+
+/* ══════════════════════════
+   CONFIGURATEUR
+══════════════════════════ */
+#config{background:#0a0a0a;padding:4rem 1rem}
+
+.config-intro{
+  text-align:center;
+  color:#555;font-size:.875rem;
+  margin:-1rem auto 2rem;
+  max-width:500px;
+}
+
+/* Onglets */
+.bandeaux{
+  display:flex;align-items:center;justify-content:center;
+  gap:.75rem;margin-bottom:2rem;
+  flex-wrap:wrap;
+}
+.onglet{
+  display:inline-flex;align-items:center;gap:.4rem;
+  background:#111;color:#555;
+  border:1px solid #1e1e1e;
+  padding:.5rem 1.1rem;border-radius:100px;
+  font-size:.82rem;font-weight:500;
+  cursor:pointer;transition:all .2s;user-select:none;
+}
+.onglet.actif{background:#fff;color:#080808;border-color:#fff;font-weight:700}
+.onglet:hover:not(.actif){background:#1a1a1a;color:#aaa;border-color:#2a2a2a}
+.fleche{color:#2a2a2a;font-size:1rem}
+
+/* Pages */
+.page{display:none;animation:fadeUp .3s ease}
+.page.act{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* Legend */
+.tl-legend{
+  display:flex;justify-content:space-between;
+  max-width:750px;margin:0 auto .75rem;
+  padding:0 2rem;
+}
+.tl-legend span{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.tl-legend .lg-vous{color:#f0a030}
+.tl-legend .lg-sounil{color:#4fc3f7}
+
+/* Timeline */
+.tl{position:relative;max-width:750px;margin:0 auto;padding-bottom:.5rem}
+.tl::before{
+  content:'';position:absolute;left:50%;top:0;bottom:0;
+  width:1px;background:linear-gradient(to bottom,transparent,#222 8%,#222 92%,transparent);
+  transform:translateX(-50%);
+}
+.tl-item{position:relative;width:50%;padding:0 2.25rem 1.25rem 0;text-align:right}
+.tl-item.droite{margin-left:50%;padding:0 0 1.25rem 2.25rem;text-align:left}
+
+.tl-item .num{
+  position:absolute;top:.1rem;
+  width:1.75rem;height:1.75rem;
+  background:#1a1a1a;border:1px solid #2a2a2a;color:#888;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:.7rem;z-index:1;
+  font-family:'DM Mono',monospace;
+}
+.tl-item:not(.droite) .num{right:-0.875rem}
+.tl-item.droite .num{left:-0.875rem}
+
+.tl-item .badge{
+  display:inline-block;padding:.1rem .5rem;
+  border-radius:4px;font-size:.62rem;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;
+  margin-bottom:.2rem;
+}
+.badge-vous{background:rgba(240,160,48,.15);color:#f0a030;border:1px solid rgba(240,160,48,.2)}
+.badge-moi{background:rgba(79,195,247,.1);color:#4fc3f7;border:1px solid rgba(79,195,247,.2)}
+.tl-item:not(.droite) .badge{margin-left:auto;display:table}
+
+.tl-item h4{font-size:.875rem;font-weight:600;color:#ddd;margin-bottom:.1rem;line-height:1.3}
+.tl-item p{color:#555;font-size:.78rem;line-height:1.4}
+
+/* Option buttons in timeline */
+.btn-opt{
+  display:inline-flex;align-items:center;gap:.3rem;
+  padding:.25rem .65rem;border-radius:5px;
+  font-size:.72rem;font-weight:600;
+  cursor:pointer;margin-top:.3rem;border:none;
+  transition:background .15s,opacity .15s;user-select:none;
+  font-family:'Inter',sans-serif;
+}
+.btn-ajout{background:rgba(34,90,34,.6);color:#7cff7c;border:1px solid rgba(100,200,100,.15)}
+.btn-ajout:hover{background:rgba(44,110,44,.8)}
+.btn-retrait{background:rgba(90,34,34,.6);color:#ff9090;border:1px solid rgba(200,100,100,.15)}
+.btn-retrait:hover{background:rgba(110,44,44,.8)}
+
+/* Module boxes */
+.opt-box{
+  max-width:520px;margin:.75rem auto;
+  background:#0d0d0d;border:1px solid #1a1a1a;
+  border-radius:10px;padding:.875rem 1rem;
+}
+.opt-box h4{
+  font-size:.68rem;font-weight:600;color:#444;
+  letter-spacing:.1em;text-transform:uppercase;
+  margin-bottom:.5rem;
+}
+.or{
+  display:flex;align-items:center;gap:.5rem;
+  padding:.4rem 0;border-bottom:1px solid #141414;
+  font-size:.82rem;
+}
+.or:last-child{border-bottom:none}
+.or .lb{flex:1;color:#888}
+.or .px{
+  font-family:'DM Mono',monospace;
+  color:#f0a030;font-weight:500;font-size:.75rem;
+  min-width:48px;text-align:right;
+}
+.or button{
+  padding:.2rem .65rem;border-radius:5px;font-size:.7rem;
+  font-weight:600;cursor:pointer;border:none;
+  background:rgba(34,90,34,.6);color:#7cff7c;
+  transition:background .15s;font-family:'Inter',sans-serif;
+  white-space:nowrap;
+}
+.or button:hover{background:rgba(44,110,44,.8)}
+.or button.on{background:rgba(90,34,34,.6);color:#ff9090}
+.or button.on:hover{background:rgba(110,44,44,.8)}
+
+/* Pages supp */
+.pages{
+  max-width:520px;margin:.75rem auto;
+  display:flex;align-items:center;gap:.75rem;
+  justify-content:center;font-size:.85rem;
+  padding:.65rem 1rem;
+  background:#0d0d0d;border:1px solid #1a1a1a;
+  border-radius:10px;color:#777;
+}
+.pages input{
+  width:52px;background:#080808;border:1px solid #222;
+  color:#fff;padding:.3rem;border-radius:6px;
+  text-align:center;font-family:'DM Mono',monospace;
+  font-size:.85rem;
+}
+.pages-price{font-family:'DM Mono',monospace;color:#f0a030;font-weight:500;font-size:.82rem}
+
+/* Sous-totaux */
+.tot{
+  max-width:520px;margin:.5rem auto;
+  display:flex;justify-content:space-between;align-items:center;
+  background:#0d0d0d;border:1px solid #1e1e1e;
+  border-radius:10px;padding:.875rem 1.25rem;
+}
+.tot .h{color:#444;font-size:.78rem}
+.tot .m{font-size:1.4rem;font-weight:700;color:#fff;font-family:'DM Mono',monospace;letter-spacing:-.02em}
+
+/* Total global */
+.tot-global{
+  max-width:520px;margin:1.25rem auto 0;
+  display:flex;justify-content:space-between;align-items:center;
+  background:#111;border:1px solid #2a2a2a;
+  border-radius:12px;padding:1.1rem 1.5rem;
+}
+.tot-global .label-g{color:#666;font-size:.78rem;font-weight:500}
+.tot-global .label-g span{display:block;color:#333;font-size:.68rem;margin-top:.1rem}
+.tot-global .price-g{text-align:right}
+.tot-global .price-g .m{font-size:1.75rem;font-weight:700;color:#fff;font-family:'DM Mono',monospace;letter-spacing:-.03em}
+.tot-global .price-g .h{color:#444;font-size:.78rem;font-family:'DM Mono',monospace}
+
+/* Bouton devis */
+.btv{
+  display:flex;align-items:center;justify-content:center;gap:.5rem;
+  width:100%;max-width:520px;margin:1rem auto .5rem;
+  background:#f0a030;color:#080808;
+  padding:.875rem 2rem;border-radius:10px;
+  font-weight:700;font-size:.9rem;
+  cursor:pointer;border:none;
+  transition:opacity .2s,transform .15s;
+  font-family:'Inter',sans-serif;
+}
+.btv:hover{opacity:.9;transform:translateY(-1px)}
+
+/* Modal */
+.modal{
+  display:none;position:fixed;top:0;left:0;
+  width:100%;height:100%;
+  background:rgba(0,0,0,.85);backdrop-filter:blur(4px);
+  z-index:1000;justify-content:center;align-items:center;
+}
+.modal.open{display:flex}
+.modal-inner{
+  background:#111;border:1px solid #222;
+  border-radius:16px;padding:2rem;
+  max-width:580px;width:90%;max-height:88vh;overflow-y:auto;
+}
+.modal-inner h2{font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:.25rem}
+.modal-inner .modal-sub{color:#444;margin-bottom:1.25rem;font-size:.82rem}
+.modal-inner .row{
+  display:flex;justify-content:space-between;
+  padding:.4rem 0;border-bottom:1px solid #181818;font-size:.875rem;
+  color:#aaa;
+}
+.modal-inner .row:last-of-type{border-bottom:none}
+.modal-inner .total{
+  font-size:1.2rem;font-weight:700;color:#f0a030;
+  margin-top:.75rem;padding-top:.75rem;
+  border-top:1px solid #222;
+  font-family:'DM Mono',monospace;
+}
+.modal-btns{display:flex;gap:.5rem;margin-top:1.25rem;flex-wrap:wrap}
+.modal-inner .btn-pdf{
+  background:#4fc3f7;color:#080808;
+  padding:.55rem 1.4rem;border-radius:8px;
+  font-weight:700;cursor:pointer;border:none;font-size:.85rem;
+  font-family:'Inter',sans-serif;
+}
+.modal-inner .btn-close{
+  background:#1a1a1a;color:#888;border:1px solid #2a2a2a;
+  padding:.55rem 1.4rem;border-radius:8px;
+  font-weight:600;cursor:pointer;font-size:.85rem;
+  font-family:'Inter',sans-serif;
+}
+.modal-inner .btn-close:hover{color:#fff;border-color:#444}
+
+/* Contact */
+#contact{text-align:center}
+.contact-wrap{max-width:440px;margin:0 auto}
+.contact-line{
+  display:flex;align-items:center;justify-content:center;gap:.75rem;
+  margin:.6rem 0;color:#888;font-size:.95rem;
+}
+.contact-line a{color:#d8d8d8;transition:color .2s}
+.contact-line a:hover{color:#f0a030}
+.contact-location{color:#444;font-size:.82rem;margin-top:.5rem}
+
+/* Footer */
+footer{
+  text-align:center;padding:2rem 1rem;
+  font-size:.8rem;color:#333;
+  border-top:1px solid #111;
+}
+footer a{color:#444;transition:color .2s}
+footer a:hover{color:#888}
+.footer-sep{margin:0 .5rem;color:#222}
+
+/* Print */
+@media print{
+  body.imprimer *{display:none!important}
+  body.imprimer .modal{display:flex!important;position:fixed!important;background:white!important;color:black!important;top:0;left:0;width:100%;height:100%;z-index:999999}
+  .modal-inner{box-shadow:none!important;border:none!important;background:white!important;color:#333!important;padding:2rem!important}
+  .modal-inner .row{color:#555!important;display:flex!important}
+  .btn-pdf,.btn-close{display:none!important}
+}
+
+/* Responsive */
+@media(max-width:600px){
+  .bandeaux{gap:.4rem}
+  .onglet{font-size:.78rem;padding:.45rem .85rem}
+  .fleche{display:none}
+  .about-wrap{flex-direction:column;text-align:center;gap:1.5rem}
+  .tl-legend{padding:0 1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header>
+  <div class="container">
+    <div class="author-name">Votre site en une semaine, à partir de 360€</div>
+    <div class="author-sub">Sans abonnement · Code livré · Prix affiché</div>
+    <p class="tagline">Un site professionnel pour votre association, votre spectacle ou votre activité. Livré en 3 à 7 jours. Vous êtes propriétaire.</p>
+    <a href="#config" class="cta">Configurer mon projet</a>
+    <a href="#contact" class="cta-ghost">Me contacter</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ══ POUR VOUS ══ -->
+<section id="pour-vous">
+  <div class="container" style="max-width:680px">
+    <h2 class="section-title">Ce que vous gagnez</h2>
+    <p style="color:#888;text-align:center;margin-bottom:1.5rem">Vous avez besoin d'un site professionnel sans vous ruiner ni vous prendre la tête.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem">
+      <div style="background:#0f0f0f;border:1px solid #181818;border-radius:12px;padding:1.5rem;text-align:center">
+        <div style="margin-bottom:.5rem"><svg viewBox="0 0 24 24" fill="none" stroke="#f0a030" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <div style="font-size:.9rem;font-weight:600;color:#fff;margin-bottom:.3rem">Prix visible</div>
+        <p style="color:#888;font-size:.82rem">Le configurateur calcule tout en direct. Vous voyez le prix avant de payer.</p>
+      </div>
+      <div style="background:#0f0f0f;border:1px solid #181818;border-radius:12px;padding:1.5rem;text-align:center">
+        <div style="margin-bottom:.5rem"><svg viewBox="0 0 24 24" fill="none" stroke="#f0a030" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <div style="font-size:.9rem;font-weight:600;color:#fff;margin-bottom:.3rem">Vous &#xEA;tes libre</div>
+        <p style="color:#888;font-size:.82rem">Le code et le nom de domaine sont &#xE0; vous. Pas d'abonnement, pas d'engagement.</p>
+      </div>
+      <div style="background:#0f0f0f;border:1px solid #181818;border-radius:12px;padding:1.5rem;text-align:center">
+        <div style="margin-bottom:.5rem"><svg viewBox="0 0 24 24" fill="none" stroke="#f0a030" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <div style="font-size:.9rem;font-weight:600;color:#fff;margin-bottom:.3rem">Livr&#xE9; en une semaine</div>
+        <p style="color:#888;font-size:.82rem">Landing page en 3 &#xE0; 5 jours. Site vitrine en 5 &#xE0; 7 jours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ══ COMBIEN ══ -->
+<section id="tarifs" class="alt-bg">
+  <div class="container">
+    <h2 class="section-title">Combien ça coûte</h2>
+    <p style="text-align:center;color:#888;font-size:.9rem;margin-bottom:1.5rem">Vous payez le temps pass&#xE9;, pas un forfait qui cache des d&#xE9;passements. 60&#x20AC; TTC / heure.</p>
+    <div class="services-grid">
+      <div class="scard scard--orange">
+        <div class="scard-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+        <div class="scard-title">Site statique</div>
+        <p class="scard-desc">Une page ou un site vitrine rapide, l&#xE9;ger. Id&#xE9;al pour pr&#xE9;senter votre activit&#xE9;.</p>
+        <div class="scard-price">~6h &#xB7; 360 &#x20AC;</div>
+      </div>
+      <div class="scard scard--blue">
+        <div class="scard-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
+        <div class="scard-title">Base de donn&#xE9;es</div>
+        <p class="scard-desc">Membres, r&#xE9;servations, calendrier, formulaires. Plus besoin de SaaS externe.</p>
+        <div class="scard-price">&#xE0; partir de 8h</div>
+      </div>
+      <div class="scard scard--grey">
+        <div class="scard-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+        <div class="scard-title">Sur mesure</div>
+        <p class="scard-desc">Boutique, plateforme, jeu, outil sp&#xE9;cifique. On chiffre ensemble.</p>
+        <div class="scard-price">Sur devis</div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ══ PROCESS ══ -->
+<section id="process">
+  <div class="container" style="max-width:680px">
+    <h2 class="section-title">Comment ça se passe pour vous</h2>
+    <div style="counter-reset:step">
+      <div style="display:flex;gap:1rem;margin-bottom:1rem;padding:1rem;background:#0f0f0f;border:1px solid #181818;border-radius:10px">
+        <div style="width:2rem;height:2rem;background:#f0a030;color:#080808;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex-shrink:0;margin-top:.1rem">1</div>
+        <div><div style="font-weight:600;color:#fff;margin-bottom:.1rem">Vous m&#x2019;appelez</div><p style="color:#888;font-size:.85rem">On &#xE9;change 10 minutes sur votre projet. Pas de discours commercial.</p></div>
+      </div>
+      <div style="display:flex;gap:1rem;margin-bottom:1rem;padding:1rem;background:#0f0f0f;border:1px solid #181818;border-radius:10px">
+        <div style="width:2rem;height:2rem;background:#f0a030;color:#080808;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex-shrink:0;margin-top:.1rem">2</div>
+        <div><div style="font-weight:600;color:#fff;margin-bottom:.1rem">Vous recevez un devis</div><p style="color:#888;font-size:.85rem">Sous 24h. Vous validez, vous versez 50&#x25; d&#x2019;acompte.</p></div>
+      </div>
+      <div style="display:flex;gap:1rem;margin-bottom:1rem;padding:1rem;background:#0f0f0f;border:1px solid #181818;border-radius:10px">
+        <div style="width:2rem;height:2rem;background:#f0a030;color:#080808;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex-shrink:0;margin-top:.1rem">3</div>
+        <div><div style="font-weight:600;color:#fff;margin-bottom:.1rem">Vous d&#xE9;posez vos contenus</div><p style="color:#888;font-size:.85rem">Textes, images, logos dans un Google Drive. Je vous guide si besoin.</p></div>
+      </div>
+      <div style="display:flex;gap:1rem;margin-bottom:1rem;padding:1rem;background:#0f0f0f;border:1px solid #181818;border-radius:10px">
+        <div style="width:2rem;height:2rem;background:#f0a030;color:#080808;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex-shrink:0;margin-top:.1rem">4</div>
+        <div><div style="font-weight:600;color:#fff;margin-bottom:.1rem">Je construis le site</div><p style="color:#888;font-size:.85rem">Je vous envoie des aper&#xE7;us r&#xE9;guliers. Vous suivez l&#x2019;avancement.</p></div>
+      </div>
+      <div style="display:flex;gap:1rem;margin-bottom:1rem;padding:1rem;background:#0f0f0f;border:1px solid #181818;border-radius:10px">
+        <div style="width:2rem;height:2rem;background:#f0a030;color:#080808;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex-shrink:0;margin-top:.1rem">5</div>
+        <div><div style="font-weight:600;color:#fff;margin-bottom:.1rem">Vous validez</div><p style="color:#888;font-size:.85rem">2 tours de r&#xE9;vision. Vous me dites ce qui va, ce qui doit changer.</p></div>
+      </div>
+      <div style="display:flex;gap:1rem;margin-bottom:1rem;padding:1rem;background:#0f0f0f;border:1px solid #181818;border-radius:10px">
+        <div style="width:2rem;height:2rem;background:#f0a030;color:#080808;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex-shrink:0;margin-top:.1rem">6</div>
+        <div><div style="font-weight:600;color:#fff;margin-bottom:.1rem">Votre site est en ligne</div><p style="color:#888;font-size:.85rem">Le code, le domaine et les acc&#xE8;s sont &#xE0; vous. Vous &#xEA;tes libre.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ══ PORTFOLIO ══ -->
+<section id="portfolio" class="alt-bg">
+  <div class="container">
+    <h2 class="section-title">Des exemples.</h2>
+    <div class="folio">
+      <a href="https://alabordarbre-cordiste.vercel.app/" class="folio-card" target="_blank" rel="noopener">
+        <img src="img/thumb-alabordarbre.png" alt="A l'Abord'Arbre">
+        <div class="info"><h3>A l'Abord'Arbre</h3><p class="type">Landing page</p></div>
+      </a>
+      <a href="https://www.capcordes.fr/" class="folio-card" target="_blank" rel="noopener">
+        <img src="img/thumb-capcordes.png" alt="Cap Cordes">
+        <div class="info"><h3>Cap Cordes</h3><p class="type">Site vitrine</p></div>
+      </a>
+      <a href="https://www.recremagic.com/" class="folio-card" target="_blank" rel="noopener">
+        <img src="img/thumb-recremagic.png" alt="Récré Magic">
+        <div class="info"><h3>Récré Magic</h3><p class="type">Plateforme</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════
+     CONFIGURATEUR
+══════════════════════════ -->
+<!-- ══ QUI JE SUIS ══ -->
+<section id="a-propos" class="alt-bg">
+  <div class="container">
+    <div class="about-wrap">
+      <img src="img/sounil-le-blanc.png" alt="Sounil Le Blanc" class="about-photo">
+      <div>
+        <div class="about-name">Sounil Le Blanc</div>
+        <div class="about-role">Artisan web &amp; partenaire num&#xE9;rique</div>
+        <p class="about-text">Cr&#xE9;ateur de sites web sur mesure. <strong style="color:#f0a030">60 &#x20AC; TTC / heure</strong>, prix affich&#xE9;, pas de surprise. Le code vous appartient, z&#xE9;ro abonnement.</p>
+        <div style="margin-top:.75rem">
+          <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="12" height="12" style="vertical-align:middle;margin-right:.2rem"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Code libre</span>
+          <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="12" height="12" style="vertical-align:middle;margin-right:.2rem"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg> Sans abonnement</span>
+          <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="12" height="12" style="vertical-align:middle;margin-right:.2rem"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> IA + artisan</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MANIFESTE ══ -->
+<section style="text-align:center;padding:2rem 1rem">
+  <div class="container">
+    <p style="color:#555;font-size:.85rem;margin-bottom:.5rem">En savoir plus sur ma d&#xE9;marche</p>
+    <a href="/manifeste.html" class="cta-ghost" style="display:inline-flex;align-items:center;gap:.4rem;padding:.5rem 1.5rem;font-size:.82rem;margin:0">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      Lire le manifeste
+    </a>
+  </div>
+</section>
+
+
+<section id="config">
+  <div class="container">
+    <h2 class="section-title">Checklist pour bien réussir votre projet</h2>
+    <p class="config-intro">Configurez votre projet étape par étape — le prix se calcule en temps réel.</p>
+
+    <div class="bandeaux">
+      <span class="onglet actif" id="o1" onclick="slide(1)"><span style="display:inline-flex;align-items:center;color:currentColor;vertical-align:middle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span> Site statique</span>
+      <span class="fleche">→</span>
+      <span class="onglet" id="o2" onclick="slide(2)"><span style="display:inline-flex;align-items:center;color:currentColor;vertical-align:middle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span> Connecter avec vos clients</span>
+      <span class="fleche">→</span>
+      <span class="onglet" id="o3" onclick="slide(3)"><span style="display:inline-flex;align-items:center;color:currentColor;vertical-align:middle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span> Organiser les paiements</span>
+    </div>
+
+    <!-- PAGE 1 : LANDING -->
+    <div class="page act" id="p1">
+      <div class="tl-legend">
+        <span class="lg-vous"><span style="display:inline-flex;align-items:center;color:currentColor;vertical-align:middle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span> Vous</span>
+        <span class="lg-sounil"><span style="display:inline-flex;align-items:center;color:currentColor;vertical-align:middle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span> Sounil</span>
+      </div>
+      <div class="tl">
+        <div class="tl-item"><span class="num">0</span><span class="badge badge-vous">VOUS</span><h4>RDV téléphonique</h4><p>20 min</p></div>
+        <div class="tl-item"><span class="num">1</span><span class="badge badge-vous">VOUS</span><h4>Domaine</h4><p>Cloudflare ou Infomaniak</p></div>
+        <div class="tl-item droite"><span class="num">2</span><span class="badge badge-moi">SOUNIL</span><h4>Dossier Drive partagé</h4><p>Je vous envoie un lien — déposez-y textes et images</p></div>
+        <div class="tl-item"><span class="num">3</span><span class="badge badge-vous">VOUS</span><h4>Contenus</h4><p>Textes, photos, logo, charte graphique</p></div>
+        <div id="vous-options">
+          <div class="tl-item tl-small" id="e4"><span class="num"><span style="display:inline-flex;align-items:center;color:#555;vertical-align:middle"><svg viewBox="0 0 24 24" fill="currentColor" width="8" height="8"><circle cx="12" cy="12" r="4"/></svg></span></span><span class="badge badge-vous">VOUS</span><h4>Logo</h4><p><span class="btn-opt btn-ajout" onclick="bas(4)">+ Ajouter pour 240€</span></p></div>
+          <div class="tl-item tl-small" id="e5"><span class="num"><span style="display:inline-flex;align-items:center;color:#555;vertical-align:middle"><svg viewBox="0 0 24 24" fill="currentColor" width="8" height="8"><circle cx="12" cy="12" r="4"/></svg></span></span><span class="badge badge-vous">VOUS</span><h4>Rédaction textes</h4><p><span class="btn-opt btn-ajout" onclick="bas(5)">+ Ajouter pour 120€</span></p></div>
+          <div class="tl-item tl-small" id="e6"><span class="num"><span style="display:inline-flex;align-items:center;color:#555;vertical-align:middle"><svg viewBox="0 0 24 24" fill="currentColor" width="8" height="8"><circle cx="12" cy="12" r="4"/></svg></span></span><span class="badge badge-vous">VOUS</span><h4>Photos</h4><p><span class="btn-opt btn-ajout" onclick="bas(6)">+ Ajouter pour 240€</span></p></div>
+          <div class="tl-item tl-small" id="e7"><span class="num"><span style="display:inline-flex;align-items:center;color:#555;vertical-align:middle"><svg viewBox="0 0 24 24" fill="currentColor" width="8" height="8"><circle cx="12" cy="12" r="4"/></svg></span></span><span class="badge badge-vous">VOUS</span><h4>Charte graphique</h4><p><span class="btn-opt btn-ajout" onclick="bas(7)">+ Ajouter pour 120€</span></p></div>
+          <div class="tl-item tl-small" id="e8"><span class="num"><span style="display:inline-flex;align-items:center;color:#555;vertical-align:middle"><svg viewBox="0 0 24 24" fill="currentColor" width="8" height="8"><circle cx="12" cy="12" r="4"/></svg></span></span><span class="badge badge-vous">VOUS</span><h4>Choix template</h4><p><span class="btn-opt btn-ajout" onclick="bas(8)">+ Ajouter pour 60€</span></p></div>
+        </div>
+        <div class="tl-item droite"><span class="num">3</span><span class="badge badge-moi">SOUNIL</span><h4>Devis</h4><p>Sous 24h, basé sur vos contenus</p></div>
+        <div class="tl-item"><span class="num">4</span><span class="badge badge-vous">VOUS</span><h4>Acompte 50%</h4><p>Virement, PayPal ou CB</p></div>
+        <div id="sounil-options"></div>
+        <div class="tl-item droite"><span class="num">5</span><span class="badge badge-moi">SOUNIL</span><h4>Construction</h4><p>Site statique (6h)</p></div>
+        <div class="tl-item" id="e9"><span class="num">6</span><span class="badge badge-vous">VOUS</span><h4>Emails pro</h4><p><span class="btn-opt btn-ajout" onclick="bas(9)">+ Ajouter pour 60€</span></p></div>
+        <div class="tl-item" id="e10"><span class="num">7</span><span class="badge badge-vous">VOUS</span><h4>Téléphone pro</h4><p><span class="btn-opt btn-ajout" onclick="bas(10)">+ Ajouter pour 60€</span></p></div>
+        <div id="stripe-tl"></div>
+        <div class="tl-item"><span class="num">8</span><span class="badge badge-vous">VOUS</span><h4>Validation</h4><p>2 tours</p></div>
+        <div class="tl-item droite"><span class="num">9</span><span class="badge badge-moi">SOUNIL</span><h4>Mise en ligne</h4><p>Publication + accès</p></div>
+      </div>
+            <div class="pages">
+        <span>Pages supplémentaires</span>
+        <input type="number" id="np" value="0" min="0" max="20" oninput="calc()">
+        <span class="pages-price" id="px-pages">+0€</span>
+      </div>
+      <div class="tot" style="margin:.5rem auto">
+        <div>
+          <div class="h">Sous-total Landing</div>
+          <div class="h" style="font-size:.7rem;color:#2a2a2a;margin-top:.1rem">TTC · 60€/h</div>
+        </div>
+        <div style="text-align:right">
+          <div class="m" id="st-landing">360 €</div>
+          <div class="h mono" style="font-size:.75rem;margin-top:.1rem"><span id="h-landing">6</span>h</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 2 : DATABASE -->
+    <div class="page" id="p2">
+      <div class="tl-legend">
+        <span class="lg-vous"><span style="display:inline-flex;align-items:center;color:currentColor;vertical-align:middle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span> Vous</span>
+        <span class="lg-sounil"><span style="display:inline-flex;align-items:center;color:currentColor;vertical-align:middle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span> Sounil</span>
+      </div>
+      <div class="tl">
+        <div class="tl-item"><span class="num">0</span><span class="badge badge-vous">VOUS</span><h4>RDV technique</h4><p>15 min</p></div>
+        <div class="tl-item droite"><span class="num">1</span><span class="badge badge-moi">SOUNIL</span><h4>Analyse des besoins</h4><p>Structure, relations, sécurité</p></div>
+        <div class="tl-item"><span class="num">2</span><span class="badge badge-vous">VOUS</span><h4>Créer compte Supabase</h4><p>Compte gratuit, je guide</p></div>
+        <div class="tl-item droite"><span class="num">3</span><span class="badge badge-moi">SOUNIL</span><h4>Dashboard minimal</h4><p>Base + connexion + page d'accueil <span style="color:#f0a030">(8h · 480€)</span></p></div>
+        <div id="db-mod-zone"></div>
+        <div class="tl-item"><span class="num">6</span><span class="badge badge-vous">VOUS</span><h4>Validation + données test</h4><p>Jeu de test, corrections</p></div>
+        <div class="tl-item droite"><span class="num">7</span><span class="badge badge-moi">SOUNIL</span><h4>Mise en production DB</h4><p>Base active, accès livrés</p></div>
+      </div>
+      <div class="opt-box" id="db-box"><h4>Modules complémentaires</h4></div>
+      <div class="tot" style="margin:.5rem auto;display:none" id="st-db-box">
+        <div>
+          <div class="h">Sous-total Database</div>
+          <div class="h" style="font-size:.7rem;color:#2a2a2a;margin-top:.1rem">TTC · 60€/h</div>
+        </div>
+        <div style="text-align:right">
+          <div class="m" style="color:#4fc3f7" id="st-db">0 €</div>
+          <div class="h mono" style="font-size:.75rem;margin-top:.1rem" id="h-db">8h</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 3 : PAIEMENT AVANCÉ -->
+    <div class="page" id="p3">
+      <div class="tl-legend">
+        <span class="lg-vous"><span style="display:inline-flex;align-items:center;color:currentColor;vertical-align:middle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span> Vous</span>
+        <span class="lg-sounil"><span style="display:inline-flex;align-items:center;color:currentColor;vertical-align:middle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span> Sounil</span>
+      </div>
+      <div class="tl">
+        <div class="tl-item"><span class="num">0</span><span class="badge badge-vous">VOUS</span><h4>RDV paiement</h4><p>15 min pour vos besoins</p></div>
+        <div class="tl-item droite"><span class="num">1</span><span class="badge badge-moi">SOUNIL</span><h4>Analyse flux paiement</h4><p>Abonnements, factures, dashboard</p></div>
+        <div class="tl-item"><span class="num">2</span><span class="badge badge-vous">VOUS</span><h4>Compte Stripe avancé</h4><p>Activer les fonctionnalités</p></div>
+        <div class="tl-item droite"><span class="num">3</span><span class="badge badge-moi">SOUNIL</span><h4>Intégration <span style="color:#f0a030">(base 6h)</span></h4><p>API Stripe + webhooks + tests</p></div>
+        <div id="stripadv-tl"></div>
+        <div class="tl-item"><span class="num">6</span><span class="badge badge-vous">VOUS</span><h4>Validation</h4><p>Tests, corrections</p></div>
+        <div class="tl-item droite"><span class="num">7</span><span class="badge badge-moi">SOUNIL</span><h4>Mise en production</h4><p>Paiements actifs</p></div>
+      </div>
+      <div class="opt-box" id="stripadv-box"><h4>Modules complémentaires</h4></div>
+      <div class="tot" style="margin:.5rem auto;display:none" id="st-stripadv-box">
+        <div>
+          <div class="h">Sous-total Paiement avancé</div>
+          <div class="h" style="font-size:.7rem;color:#2a2a2a;margin-top:.1rem">TTC · 60€/h</div>
+        </div>
+        <div style="text-align:right">
+          <div class="m" id="st-stripadv">0 €</div>
+          <div class="h mono" style="font-size:.75rem;margin-top:.1rem" id="h-stripadv">6h</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA devis -->
+    <button class="btv" id="btnRecap"><span style="display:inline-flex;align-items:center;color:#080808;vertical-align:middle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span> Valider et obtenir mon devis</button>
+
+  </div>
+</section>
+
+<!-- Modal récap -->
+<div class="modal" id="modal">
+  <div class="modal-inner">
+    <h2><span style="display:inline-flex;align-items:center;color:#fff;vertical-align:middle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span> Devis estimatif</h2>
+    <p class="modal-sub" id="recap-sub">Récapitulatif de votre projet — Webystem</p>
+    <div id="recap-content"></div>
+    <div class="modal-btns">
+      <button class="btn-pdf" id="btnPrint"><span style="display:inline-flex;align-items:center;color:#080808;vertical-align:middle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span> Imprimer / PDF</button>
+      <button class="btn-close" onclick="fermerRecap()">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact" class="alt-bg">
+  <div class="container">
+    <h2 class="section-title">On en parle ?</h2>
+    <div class="contact-wrap">
+      <div class="contact-line"><span style="display:inline-flex;align-items:center;color:#555;vertical-align:middle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span> <a href="tel:+33756933857">07 56 93 38 57</a></div>
+      <div class="contact-line"><span style="display:inline-flex;align-items:center;color:#555;vertical-align:middle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span> <a href="mailto:contact@webystem.com">contact@webystem.com</a></div>
+      <p class="contact-location">Île-de-France · Déplacement possible</p>
+      <div style="margin-top:1.5rem">
+        <a href="mailto:contact@webystem.com" class="cta">Demander un devis</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>© 2026 Webystem — Sounil Le Blanc
+    <span class="footer-sep">·</span>
+    <a href="/mentions-legales.html">Mentions légales</a>
+    <span class="footer-sep">·</span>
+    <a href="/politique-confidentialite.html">Confidentialité</a>
+    <span class="footer-sep">·</span>
+    <a href="/manifeste.html">Manifeste</a>
+  </p>
+</footer>
+
+<script>
+const O={4:{h:4,p:240},5:{h:2,p:120},6:{h:4,p:240},7:{h:2,p:120},8:{h:1,p:60},9:{h:1,p:60},10:{h:1,p:60}};
+const E={4:false,5:false,6:false,7:false,8:false,9:false,10:false};
+function bas(id){
+  E[id]=!E[id];
+  const el=document.getElementById('e'+id); if(!el)return;
+  el.classList.toggle('droite',E[id]);
+  const b=el.querySelector('.badge'); if(b){b.textContent=E[id]?'SOUNIL':'VOUS';b.className='badge '+(E[id]?'badge-moi':'badge-vous');}
+  const btn=el.querySelector('.btn-opt'); if(!btn)return;
+  btn.textContent=E[id]?'✓ '+O[id].p+'€ · Enlever':'+ Ajouter pour '+O[id].p+'€';
+  btn.className='btn-opt '+(E[id]?'btn-retrait':'btn-ajout');
+  if(id!==9&&id!==10){
+    const zoneVous=document.getElementById('vous-options');
+    const zoneSounil=document.getElementById('sounil-options');
+    if(zoneVous&&zoneSounil){if(E[id])zoneSounil.appendChild(el);else zoneVous.appendChild(el);}
+  }
+  calc();
+}
+function slide(n){
+  document.querySelectorAll('.page').forEach((p,i)=>{p.classList.toggle('act',i===n-1);});
+  document.getElementById('o1').className='onglet'+(n===1?' actif':'');
+  document.getElementById('o2').className='onglet'+(n===2?' actif':'');
+  if(document.getElementById('o3'))document.getElementById('o3').className='onglet'+(n===3?' actif':'');
+  if(n===1){};
+  if(n===2)dbInject();
+  if(n===3)saInject();
+}
+let dbInjected=false,saInjected=false;
+const SA_OPTS=[{id:'abo',h:1,p:60,t:'Abonnements récurrents'},{id:'fac',h:3,p:180,t:'Factures automatiques'},{id:'dash',h:5,p:300,t:'Dashboard revenus'},{id:'link',h:1,p:60,t:'Liens de paiement'}];
+const SA_E={abo:false,fac:false,dash:false,link:false};
+function saInject(){
+  if(saInjected)return;saInjected=true;
+  const box=document.getElementById('stripadv-box');
+  SA_OPTS.forEach(o=>{const d=document.createElement('div');d.className='or';d.innerHTML='<span class="lb">💳 '+o.t+'</span><button onclick="saToggle(\''+o.id+'\')">+ Ajouter</button><span class="px">+'+o.p+'€</span>';box.appendChild(d);});
+  document.getElementById('st-stripadv-box').style.display='flex';
+}
+function saToggle(id){
+  SA_E[id]=!SA_E[id];
+  const btns=document.querySelectorAll('#stripadv-box button');
+  const idx=SA_OPTS.findIndex(o=>o.id===id);
+  if(btns[idx]){btns[idx].textContent=SA_E[id]?'Retirer':'+ Ajouter';btns[idx].className=SA_E[id]?'on':'';}
+  const z=document.getElementById('stripadv-tl');z.innerHTML='';
+  SA_OPTS.forEach(o=>{if(!SA_E[o.id])return;z.innerHTML+='<div class="tl-item droite"><span class="num">⚡</span><span class="badge badge-moi">SOUNIL</span><h4>'+o.t+'</h4></div>';});
+  calc();
+}
+const DB_OPTS=[{id:'cal',h:4,p:240,t:'Calendrier de dates'},{id:'resa',h:4,p:240,t:'Calendrier de réservation'},{id:'auth',h:6,p:360,t:'Authentification membres'},{id:'cms',h:6,p:360,t:'Édition du site (CMS)'},{id:'shop',h:10,p:600,t:'Boutique'},{id:'blog',h:4,p:240,t:'Blog'}];
+const DB_E={cal:false,resa:false,auth:false,cms:false,shop:false,blog:false};
+function dbInject(){
+  if(dbInjected)return;dbInjected=true;
+  const box=document.getElementById('db-box');
+  DB_OPTS.forEach(o=>{const d=document.createElement('div');d.className='or';d.innerHTML='<span class="lb">📦 '+o.t+'</span><button onclick="dbToggle(\''+o.id+'\')">+ Ajouter</button><span class="px">+'+o.p+'€</span>';box.appendChild(d);});
+  document.getElementById('st-db-box').style.display='flex';
+}
+function dbToggle(id){
+  DB_E[id]=!DB_E[id];
+  const btns=document.querySelectorAll('#db-box button');
+  const idx=DB_OPTS.findIndex(o=>o.id===id);
+  if(btns[idx]){btns[idx].textContent=DB_E[id]?'Retirer':'+ Ajouter';btns[idx].className=DB_E[id]?'on':'';}
+  const z=document.getElementById('db-mod-zone');z.innerHTML='';
+  DB_OPTS.forEach(o=>{if(!DB_E[o.id])return;z.innerHTML+='<div class="tl-item droite"><span class="num">⚡</span><span class="badge badge-moi">SOUNIL</span><h4>'+o.t+'</h4></div>';});
+  calc();
+}
+function calc(){
+  let hL=6;
+  [4,5,6,7,8,9,10].forEach(i=>{if(E[i])hL+=O[i].h;});
+  const np=parseInt(document.getElementById('np').value)||0;hL+=np;
+  document.getElementById('st-landing').textContent=Math.round(hL*60)+' €';
+  document.getElementById('h-landing').textContent=hL;
+  document.getElementById('px-pages').textContent=np>0?'+'+np*60+'€':'+0€';
+  let hD=0;
+  if(dbInjected){const am=DB_OPTS.filter(o=>DB_E[o.id]);if(am.length>0){hD=8;am.forEach(o=>{hD+=o.h;});}}
+  const edb=document.getElementById('st-db');if(edb)edb.textContent=Math.round(hD*60)+' €';
+  const ehdb=document.getElementById('h-db');if(ehdb)ehdb.textContent=hD+'h';
+  let hS=0;
+  if(saInjected){const am=SA_OPTS.filter(o=>SA_E[o.id]);if(am.length>0){hS=6;am.forEach(o=>{hS+=o.h;});}}
+  const esa=document.getElementById('st-stripadv');if(esa)esa.textContent=Math.round(hS*60)+' €';
+  const ehsa=document.getElementById('h-stripadv');if(ehsa)ehsa.textContent=hS+'h';
+}
+calc();slide(1);
+
+function getActivePage(){if(document.getElementById('o1').classList.contains('actif'))return 1;if(document.getElementById('o2').classList.contains('actif'))return 2;if(document.getElementById('o3').classList.contains('actif'))return 3;return 1;}
+function genererRecap(){
+  var pg=getActivePage();
+  var pageEl=document.getElementById('p'+pg);
+  var nom=['Site statique','Connecter avec vos clients','Organiser les paiements'][pg-1];
+  var h='<div class="recap-modal">';
+  var leg=pageEl.querySelector('.tl-legend');
+  h+=leg?leg.outerHTML:'';
+  var tlClone=pageEl.querySelector('.tl').cloneNode(true);
+  tlClone.querySelectorAll('.btn-opt').forEach(function(e){e.remove()});
+  h+='<div class="tl" style="max-width:700px">'+tlClone.innerHTML+'</div>';
+  var tot=pageEl.querySelector('.tot');
+  if(tot) h+=tot.outerHTML;
+  h+='<div style="text-align:center;margin-top:1.5rem;padding-top:1rem;border-top:1px solid #222">';
+  h+='<p style="color:#888;font-size:.85rem;margin-bottom:.5rem">Vous avez une question ? Appelez-moi directement.</p>';
+  h+='<p style="font-size:1.2rem;font-weight:600;color:#f0a030"><a href="tel:+33756933857" style="color:#f0a030;text-decoration:none">07 56 93 38 57</a></p>';
+  h+='<p style="color:#555;font-size:.75rem;margin-top:.3rem">Ce devis est une estimation. Le prix exact sera confirmé après appel.</p>';
+  h+='</div></div>';
+  document.getElementById('recap-content').innerHTML=h;
+  document.getElementById('modal').classList.add('open');
+}
+document.getElementById('btnRecap').onclick=genererRecap;
+document.getElementById('btnPrint').onclick=function(){
+  var c=document.getElementById('recap-content').innerHTML;
+  var css='body{font-family:Inter,system-ui,sans-serif;padding:1.5rem;color:#333;max-width:700px;margin:0 auto;font-size:12px}.tl-legend{display:flex;justify-content:space-between;margin-bottom:.5rem;font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.lg-vous{color:#d98a00}.lg-sounil{color:#2196f3}.tl{position:relative}.tl::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:#ccc;transform:translateX(-50%)}.tl-item{position:relative;width:50%;padding:0 1.5rem .6rem 0;text-align:right}.tl-item.droite{margin-left:50%;padding:0 0 .6rem 1.5rem;text-align:left}.tl-item .num{position:absolute;top:.05rem;width:1.3rem;height:1.3rem;background:#eee;border:1px solid #ddd;color:#666;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.55rem;z-index:1}.tl-item:not(.droite) .num{right:-0.65rem}.tl-item.droite .num{left:-0.65rem}.tl-item .badge{display:inline-block;padding:.05rem .35rem;border-radius:3px;font-size:.5rem;font-weight:700;letter-spacing:.04em;margin-bottom:.1rem}.badge-vous{background:rgba(240,160,48,.15);color:#d98a00}.badge-moi{background:rgba(79,195,247,.1);color:#2196f3}.tl-item:not(.droite) .badge{margin-left:auto;display:table}.tl-item h4{font-size:.72rem;font-weight:600;color:#222;margin-bottom:.05rem}.tl-item p{color:#666;font-size:.65rem}button{display:none}.btn-opt,.opt-box,.pages{display:none!important}.tot{max-width:480px;margin:.3rem auto;display:flex;justify-content:space-between;align-items:center;border:1px solid #eee;border-radius:8px;padding:.5rem 1rem;background:#fafafa}.tot .h{color:#888;font-size:.65rem}.tot .m{font-size:1rem;font-weight:700;color:#333}.recap-modal a{color:#d98a00;text-decoration:none}h2{font-size:1rem;margin-bottom:.15rem}';
+  var html='<h2>Devis estimatif</h2><p style="color:#888;font-size:.7rem;margin-bottom:.8rem">Webystem &mdash; Sounil Le Blanc</p>'+c;
+  var f=document.createElement('iframe');
+  f.style.cssText='position:fixed;top:-9999px;left:-9999px;width:800px;height:1000px';
+  document.body.appendChild(f);
+  f.contentWindow.document.open();f.contentWindow.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Devis Webystem</title><style>'+css+'</style></head><body>'+html+'</body></html>');f.contentWindow.document.close();
+  setTimeout(function(){f.contentWindow.print();},300);
+  setTimeout(function(){document.body.removeChild(f);},2000);
+};
+function fermerRecap(){document.getElementById('modal').classList.remove('open');}
+</script>
+</body>
+</html>
